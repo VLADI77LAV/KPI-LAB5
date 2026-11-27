@@ -1,0 +1,31 @@
+({
+  name: 'array',
+  length: [100, 200],
+  test: array => {
+    const arr = array();
+
+    arr.push('first');
+    arr.push('second');
+    arr.push('third');
+
+    if (arr(0) !== 'first') {
+      throw new Error('First test failed');
+    }
+
+    if (arr(1) !== 'second') {
+      throw new Error('Second test failed');
+    }
+
+    if (arr(2) !== 'third') {
+      throw new Error('Third test failed');
+    }
+
+    if (arr.pop() !== 'third') {
+      throw new Error('Pop test failed');
+    }
+
+    if (array().pop() !== undefined) {
+      throw new Error('Empty array test failed');
+    }
+  },
+})

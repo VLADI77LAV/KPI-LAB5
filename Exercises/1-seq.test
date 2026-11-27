@@ -1,0 +1,16 @@
+({
+  name: 'seq',
+  length: [10, 100],
+  test: seq => {
+    const f1 = x => x + 7;
+    const f2 = x => x * 2;
+
+    if (seq(f1)(f2)(5) !== 17) {
+      throw new Error('First test failed');
+    }
+
+    if (seq(f2)(f1)(5) !== 24) {
+      throw new Error('Second test failed');
+    }
+  },
+})
